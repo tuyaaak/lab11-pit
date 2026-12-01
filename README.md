@@ -1,7 +1,6 @@
 # Лаборатори №11 — Mutation Testing (PIT)
 
 **Оюутны нэр:** С.Туяацэцэг
-
 **Оюутны код:** B210910804
 
 ## 1. Зорилго
@@ -45,7 +44,7 @@ Starter төслийн эх кодыг өөрчлөхгүйгээр JaCoCo бо�
 | Үзүүлэлт | Анхны хэмжилт |
 |---|---:|
 | Line Coverage | 25/25 — 100% |
-| Branch Coverage | 38/41 — JaCoCo гаралтаар баталгаажуулна |
+| Branch Coverage | 38/41 — 92% |
 | Нийт мутант | 63 |
 | Killed | 17 |
 | Survived | 46 |
@@ -53,12 +52,15 @@ Starter төслийн эх кодыг өөрчлөхгүйгээр JaCoCo бо�
 | Test Strength | 27% |
 
 Анхны хэмжилтэд Line Coverage 100% гарсан боловч Mutation Coverage 27% байсан. Энэ нь кодын бүх мөрийг ажиллуулсан ч тестүүд буруу өөрчлөлтийг хангалттай илрүүлж чадахгүй байгааг харуулсан.
+JaCoCo-ийн анхны тайлангаар нийт 25 мөрөөс 25 мөр хамрагдаж, Line Coverage 100% гарсан. Branch Coverage нь 41 салааллын 38-ыг хамарсан буюу 92% байв. Энэ тоог `results/jacoco-start.csv` болон `screenshots/jacoco-start.png` нотолгоогоор баталгаажуулсан.
 
 **Нотолгоо:**
 
 - [Maven анхны хэмжилт](results/mvn-verify-start.txt)
 - [JaCoCo CSV](results/jacoco-start.csv)
 - [PIT анхны хэмжилт](results/pit-start.txt)
+- [Анхны JaCoCo тайлан — Branch 38/41](screenshots/jacoco-start.png)
+
 
 ## 1. JaCoCo ба PIT — Анхны хэмжилт
 
@@ -221,25 +223,24 @@ B1 үе шатанд яг утгын assertion-ууд нэмснээр 28 мут
 
 ## C. Гараар хийсэн Mutation Testing
 
-### C1. Гараар үүсгэсэн мутант
+### C1. Гараар хийсэн мутантын үр дүн
 
-`ScholarshipCalculator.java` файлын `scholarship()` функцэд дараах нөхцөлийг түр өөрчилсөн.
+`scholarship()` функцийн `gpa >= 3.8` нөхцөлийг түр `gpa > 3.8` болгон өөрчилсөн.
 
-**Эх код:**
+`mvn test` ажиллуулахад дараах алдаа илэрсэн:
 
-`if (gpa >= 3.8 && credits >= 15) return 100;`
+```text
+ScholarshipCalculatorTest.scholarship_boundaryFor100Percent:112
+expected: <100> but was: <70>
+Tests run: 13, Failures: 1, Errors: 0, Skipped: 0
+BUILD FAILURE
+```
 
-**Мутацитай код:**
+Энэ нь заагийн тест мутацийг илрүүлж байгааг баталсан.
 
-`if (gpa > 3.8 && credits >= 15) return 100;`
+Дараа нь `git restore src/main` командаар эх кодыг сэргээж, `mvn test` дахин ажиллуулахад 13 тест бүгд амжилттай болж `BUILD SUCCESS` гарсан. Мутацитай эх кодыг GitHub-д commit хийгээгүй.
 
-Энэ нь `changed conditional boundary` төрлийн мутант юм. GPA яг 3.8, кредит 15 байх үед эх код 100 хувийн тэтгэлэг буцаадаг бол мутацитай код 70 хувийн тэтгэлэг буцаана.
-
-B2 хэсэгт нэмсэн `scholarship_boundaryFor100Percent` тест энэ өөрчлөлтийг илрүүлэхээр бичигдсэн.
-
-**Туршилтын үр дүн:** `results/mvn-test-manual-mutant.txt` файлд хадгалсан. Тестийн бодит алдааны нэр болон expected/actual утгыг энэ файлаас баталгаажуулна.
-
-Туршилтын дараа `git restore src/main` командаар эх кодыг буцаасан. Мутацитай эх кодыг commit хийгээгүй.
+[Гар мутацийн туршилтын бүтэн гаралт](results/mvn-test-manual-mutant.txt)
 
 ### C2. Гараар зохиосон equivalent мутант
 
