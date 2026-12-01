@@ -25,16 +25,18 @@
 **Java хувилбарын гаралт:**
 
 ```text
-openjdk version "17.0.21" 2026-11-17
-OpenJDK Runtime Environment (build 17.0.21+1-2~22.04.1-Ubuntu)
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment (build 17.0.21.1+2-1~22.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 17.0.21.1+2-1~22.04.1-Ubuntu, mixed mode, sharing)
 ```
-
 **Maven хувилбарын гаралт:**
 
 ```text
 Apache Maven 3.6.3
-Java version: 17.0.21
-OS name: "linux"
+Maven home: /usr/share/maven
+Java version: 17.0.21.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-17-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "5.15.146.1-microsoft-standard-WSL2", arch: "amd64", family: "unix"
 ```
 
 ## 3. Анхны JaCoCo ба PIT хэмжилт
@@ -60,26 +62,6 @@ JaCoCo-ийн анхны тайлангаар нийт 25 мөрөөс 25 мөр
 - [JaCoCo CSV](results/jacoco-start.csv)
 - [PIT анхны хэмжилт](results/pit-start.txt)
 - [Анхны JaCoCo тайлан — Branch 38/41](screenshots/jacoco-start.png)
-
-
-## 1. JaCoCo ба PIT — Анхны хэмжилт
-
-Java 17, Maven 3.6.3 болон PIT ашиглан Starter төслийн тестийн чанарыг шалгасан.
-
-| Үзүүлэлт | Анхны үр дүн |
-|---|---|
-| Line Coverage | 25/25 (100%) |
-| Branch Coverage | 38/41 (JaCoCo CSV-ээр баталгаажуулна) |
-| Үүсгэсэн мутант | 63 |
-| Killed мутант | 17 |
-| Survived мутант | 46 |
-| Mutation Coverage | 27% |
-| Test Strength | 27% |
-| PIT ажиллуулсан тест | 97 |
-
-**Ажиглалт:** JaCoCo-гийн Line Coverage 100% байгаа нь бүх мөр ажилласныг харуулна. Гэвч PIT-ийн Mutation Coverage 27% байгаа нь тестүүдийн assertion сул, зааг утгын шалгалт дутуу байгааг илэрхийлж байна. Иймээс хамралт өндөр байх нь тестийн чанар сайн гэсэн баталгаа биш.
-
-**Нотолгоо:** `results/mvn-verify-start.txt`, `results/jacoco-start.csv`, `results/pit-start.txt`.
 
 ## A. Амьд үлдсэн мутантуудын ангилал
 
